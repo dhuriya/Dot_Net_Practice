@@ -1,0 +1,6 @@
+@EFCoreTransaction_HostAddress = http://localhost:5197
+
+GET {{EFCoreTransaction_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,37 @@
+Q1 Why do we use the using Keyword in C#?
+The using keyword in c# is essential for writing clean and safe code. it has two main purpose:
+1 Namespace (To make code Simple):
+    Allows you to use classes without full paths.
+    EX using System; Console.WritleLine("Hello");
+
+    Without using, you'd write:
+    System.Console.WriteLine("Hello");
+2 Resource Managent (To manae Resources):
+    Used with disposable resurces like files, streams, or database connections.
+    Enusre automatic cleanup, even if an error occurs.
+    using(StreamReader reader = new StreamReader("file.txt")){string text = reader.ReadToEnd();}
+
+Q2 Why do we us AsNoTracking() ?
+AsNoTracking() is used in Entity Framework Core to improve query performance when we only want to read data
+and don't need to update it.
+"We use AsNoTracking() to improve the performance of read-only queries. It tells Entity Framework Core not 
+to track the returned entities in the change tracker. This reduces tracking overhead and can improve 
+memory usage and query performance."
+
+Q3 What is the Dependency Injection in .Net Core ?
+   'Dependency injection is a design pattern used to reduced tight coupling between classes.'
+   Dependency injection is used to automatically provide(inject) the object a class needs, instead of
+   creating them inside the class,
+   EX-> if a controller needs a service, we inject it via the controller 
+
+   DI Life in ASP.NET Core
+   * Transient -> New instance every time
+     service.AddTransient<IService,service>()
+   * Scoped -> one instance per HTTP request
+     service.AddScoped<IService,service>()
+   * Singleton -> single instance for entire application
+     service.AddSingleton<>IService,service()
+Q4 What is the code first vs Database first in Entity Framework Core?
+    "Code First is an approach where we create C# model classes first and then generate the database using 
+    Entity Framework Core migrations.
+    Database First is an approach where the database already exists, and we generate C# model classes and DbContext from the existing database using Scaffold-DbContext."
